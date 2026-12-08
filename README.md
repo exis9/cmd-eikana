@@ -1,53 +1,50 @@
-# ⌘英かな (cmd-eikana) - Apple Silicon Fork
+# ⌘英かな (cmd-eikana) - Intel 対応版
 
-![Build](https://github.com/dominion525/cmd-eikana/actions/workflows/build.yml/badge.svg)
-![License](https://img.shields.io/github/license/dominion525/cmd-eikana)
-![Platform](https://img.shields.io/badge/platform-macOS%2013.0%2B-blue)
+![Platform](https://img.shields.io/badge/platform-macOS%2013.0%2B%20%28Intel%29-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-This is a fork of [iMasanari/cmd-eikana](https://github.com/iMasanari/cmd-eikana) for Apple Silicon Macs.
+[⌘英かな](https://eikana.dominion525.com/)（[dominion525/cmd-eikana](https://github.com/dominion525/cmd-eikana)、Apple Silicon 専用）を、Intel Mac で動くようにしたものです。
+
+- Intel 対応版の作者: Exis（https://beta-japan.com/exis/）
+- 公式版ではありません。この版についての問い合わせは、公式ではなく Exis へお願いします。
 
 左右のコマンドキーを単体で押した時に英数/かなを切り替えるアプリです。
 設定をいじることでキーリマップアプリとしても利用できます。
 
-## Fork版について
+## Intel 対応版について
 
-このリポジトリは [iMasanari](https://github.com/iMasanari) 氏による [オリジナル版](https://github.com/iMasanari/cmd-eikana) のフォークです。
+### 動作環境
+- macOS 13.0 (Ventura) 以降の Intel Mac
+- Apple Silicon Mac では [公式版](https://github.com/dominion525/cmd-eikana/releases) を使ってください
 
-### オリジナル版との違い
-- Apple Silicon (arm64) 専用ビルド
-- 最小動作要件: macOS 13.0 (Ventura) 以降
-- Bundle ID: `io.github.dominion525.cmd-eikana`
+### 公式版との違い
+- Intel (x86_64) 向けにビルドしています。機能は同じ版の公式版と同じです
+- アプリ内アップデートは止めてあります（公式の更新は Apple Silicon 専用で、入れると Intel Mac では起動できなくなるため）
+- Apple の公証を受けていません（ad hoc 署名）。初回だけ下の手順で開く必要があります
 
 ## ダウンロード
 
-[GitHub Releases](https://github.com/dominion525/cmd-eikana/releases) からダウンロードしてください。
+[Releases](https://github.com/exis9/cmd-eikana/releases) から `cmd-eikana-v<版>-x86_64.dmg` をダウンロードしてください。
 
-Homebrew からも入れられます。
-
-```
-brew install --cask dominion525/tap/cmd-eikana
-```
-
-## アップデート
-
-アプリ内で新しいバージョンの確認・ダウンロード・適用を行います（[Sparkle](https://sparkle-project.org) を使用）。
-
-- 既定では自動的に確認し、新しいバージョンがあればダイアログで案内します
-- 自動確認は設定画面の「アップデートを自動的に確認」で切り替えられます
-- 設定画面の「確認する」ボタンでいつでも手動で確認できます
-
-v2.4.2 以前のバージョンにはこの仕組みが入っていないため、一度 [GitHub Releases](https://github.com/dominion525/cmd-eikana/releases) からダウンロードして入れ替えてください。以降はアプリ内でアップデートできます。
+新しい Intel 対応版も同じページで公開します。
 
 ## 使い方（初回起動時）
 
-### 1. アプリを開く
+### 1. インストール
 
-[Releases](https://github.com/dominion525/cmd-eikana/releases) からダウンロードしたアプリは署名・公証済みのため、ダブルクリックで開けます。
+DMG を開き、「⌘英かな」を「Applications」フォルダへドラッグします。
 
-### 2. アクセシビリティの許可
+### 2. アプリを開く
 
-アクセシビリティ機能へのアクセスの確認ダイアログが表示されるので「"システム設定"を開く」をクリックします。
-プライバシーとセキュリティ > アクセシビリティ で⌘英かな.appにチェックを入れてください。
+Apple の公証を受けていないため、初回は警告が出て開けません。次の手順で開いてください。2 回目からは普通にダブルクリックで開けます。
+
+- **macOS 15 (Sequoia) 以降**: ダブルクリック →「完了」→ システム設定 →「プライバシーとセキュリティ」の下の方にある「このまま開く」→ もう一度「このまま開く」→ パスワードを入力
+- **macOS 13 (Ventura) / 14 (Sonoma)**: control キーを押しながらクリック →「開く」→ 確認で「開く」
+
+### 3. アクセシビリティと入力監視の許可
+
+システム設定 →「プライバシーとセキュリティ」の「アクセシビリティ」と「入力監視」で、⌘英かな をオンにします。
+2 つともオンになると数秒で使えるようになります。切り替わらないときは、メニューバーの「⌘」→「Restart」を選んでください。
 
 ## オリジナル版からの移行
 
@@ -56,7 +53,7 @@ v2.4.2 以前のバージョンにはこの仕組みが入っていないため�
 1. オリジナル版の⌘英かなを終了
 2. システム設定 →「プライバシーとセキュリティ」→「アクセシビリティ」を開く
 3. 古い⌘英かなのエントリを削除（-ボタン）
-4. 本フォーク版を起動し、新しくアクセシビリティを許可
+4. 本版を起動し、新しくアクセシビリティを許可
 
 ## 終了方法
 
@@ -68,23 +65,25 @@ v2.4.2 以前のバージョンにはこの仕組みが入っていないため�
 また、設定ファイルが`~/Library/Preferences/io.github.dominion525.cmd-eikana.plist`にあります。
 綺麗さっぱり消したいという場合はこちらもゴミ箱に入れてください。
 
-## 動作確認環境
+## ビルド方法（Intel 対応版）
 
-- macOS 15.7 Sequoia (Apple Silicon)
-
-## ビルド方法
+Xcode は要りません。Command Line Tools だけでビルドできます。
 
 ```bash
-xcodebuild -project "⌘英かな.xcodeproj" -scheme "⌘英かな" \
-  -configuration Release -arch arm64 clean build
+./build-intel.sh              # build/intel/⌘英かな.app を作る
+./Scripts/make-dmg-intel.sh   # build/cmd-eikana-v<版>-x86_64.dmg を作る（brew install create-dmg が必要）
 ```
 
-**注意:** ソースからビルドした場合は開発署名となるため、初回起動時にGatekeeperによってブロックされます。右クリック（またはControl+クリック）→「開く」で起動してください。
+`Main.storyboard` などのコンパイルには Xcode が要るため、`build-intel.sh` は同じ版の公式リリースからコンパイル済みのリソースと Sparkle.framework（もともと Universal）を取り出し、本体とヘルパーの実行ファイルだけを x86_64 でビルドして差し替えます。
+ad hoc 署名なので、ビルドし直すたびにアクセシビリティと入力監視の許可を付け直す必要があります。
+
+公式版（Apple Silicon）のビルド方法は [dominion525/cmd-eikana](https://github.com/dominion525/cmd-eikana) を見てください。
 
 ## Credits
 
 - Original Author: [iMasanari](https://github.com/iMasanari)
-- Fork Maintainer: [dominion525](https://github.com/dominion525)
+- Apple Silicon Fork: [dominion525](https://github.com/dominion525)
+- Intel 対応版: Exis（https://beta-japan.com/exis/）
 
 ## ライセンス
 

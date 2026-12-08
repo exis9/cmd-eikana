@@ -1,7 +1,8 @@
 // ディスクイメージのウィンドウ背景を描いて PNG に書き出す。
-// 使い方: swift Scripts/make-dmg-background.swift <出力 PNG>
-// ウィンドウは 660x400。左にアプリのアイコン、右に Applications へのリンクが置かれるので、
-// 地の色とその間の矢印を描く。寸法は make-dmg.sh と合わせておくこと。
+// 使い方: swift Scripts/make-dmg-background.swift <出力 PNG> [高さ]
+// ウィンドウは 660x400（高さは省略可。アイコンの下に別のファイルを置くときに広げる）。
+// 左にアプリのアイコン、右に Applications へのリンクが置かれるので、
+// 地の色とその間の矢印を描く。寸法は make-dmg.sh（Intel 版は make-dmg-intel.sh）と合わせておくこと。
 
 import AppKit
 import ImageIO
@@ -9,14 +10,14 @@ import UniformTypeIdentifiers
 
 let arguments = CommandLine.arguments
 guard arguments.count >= 2 else {
-    FileHandle.standardError.write("usage: make-dmg-background.swift <output.png>\n".data(using: .utf8)!)
+    FileHandle.standardError.write("usage: make-dmg-background.swift <output.png> [height]\n".data(using: .utf8)!)
     exit(2)
 }
 let outputURL = URL(fileURLWithPath: arguments[1])
 
 // ウィンドウの大きさと、make-dmg.sh が create-dmg に渡すアイコン中心の座標。Finder の y は上から測る
 let width = 660
-let height = 400
+let height = arguments.count >= 3 ? Int(arguments[2])! : 400
 let iconY: CGFloat = 190
 let appIconX: CGFloat = 165
 let dropLinkX: CGFloat = 495

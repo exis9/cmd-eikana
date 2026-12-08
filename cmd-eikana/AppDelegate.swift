@@ -12,6 +12,27 @@ import Sparkle
 var statusItem = NSStatusBar.system.statusItem(withLength: CGFloat(NSStatusItem.variableLength))
 var loginItem = NSMenuItem()
 
+#if arch(x86_64)
+/// 公式の更新フィード（appcast）は Apple Silicon (arm64) 版しか配っていない。
+/// Intel 向けにビルドしたアプリが Sparkle で arm64 版に置き換わると起動できなくなるので、更新の確認自体を止める。
+final class IntelBuildUpdaterGuard: NSObject {}
+// 準拠を extension に分けて、型全体が MainActor に推論されないようにする（下のグローバル定数で生成するため）
+extension IntelBuildUpdaterGuard: SPUUpdaterDelegate {
+  func updater(_ updater: SPUUpdater, mayPerform updateCheck: SPUUpdateCheck) throws {
+    throw NSError(
+      domain: "io.github.dominion525.cmd-eikana.intel", code: 1,
+      userInfo: [
+        NSLocalizedDescriptionKey:
+          "Intel 版ではアプリ内アップデートは使えません。新しい版はソースからビルドし直してください。"
+      ])
+  }
+}
+/// SPUStandardUpdaterController は delegate を弱参照で持つので、ここで保持しておく
+private let updaterDelegate: SPUUpdaterDelegate? = IntelBuildUpdaterGuard()
+#else
+private let updaterDelegate: SPUUpdaterDelegate? = nil
+#endif
+
 @main
 class AppDelegate: NSObject, NSApplicationDelegate {
 
@@ -20,7 +41,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   let keyEvent = KeyEvent()
   // Sparkle。開始は起動処理の中で行う（旧設定の引き継ぎを先に済ませるため）
   let updaterController = SPUStandardUpdaterController(
-    startingUpdater: false, updaterDelegate: nil, userDriverDelegate: nil)
+    startingUpdater: false, updaterDelegate: updaterDelegate, userDriverDelegate: nil)
 
   func applicationDidFinishLaunching(_ aNotification: Notification) {
     // Insert code here to initialize your application
