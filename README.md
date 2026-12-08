@@ -1,11 +1,19 @@
-# ⌘英かな (cmd-eikana) - Intel 対応版
+# ⌘英かな (cmd-eikana) - Intel Mac対応版
 
 ![Platform](https://img.shields.io/badge/platform-macOS%2013.0%2B%20%28Intel%29-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 [⌘英かな](https://eikana.dominion525.com/)（[dominion525/cmd-eikana](https://github.com/dominion525/cmd-eikana)、Apple Silicon 専用）を、Intel Mac で動くようにしたものです。
+（※ Macbook Air 2020 Intel版、Sequoiaなどで動作確認しました）
 
-- Intel 対応版の作者: Exis（https://beta-japan.com/exis/）
+---
+# DMG Download DMGファイルをダウンロード：
+
+[Download eikana.dmg](https://github.com/exis9/cmd-eikana/releases/download/intel-v2.6.0/cmd-eikana-v2.6.0-x86_64.dmg)
+
+---
+
+- Intel 対応版の作者: Exis（ https://beta-japan.com/exis/ ）
 - 公式版ではありません。この版についての問い合わせは、公式ではなく Exis へお願いします。
 
 左右のコマンドキーを単体で押した時に英数/かなを切り替えるアプリです。
@@ -14,7 +22,7 @@
 ## Intel 対応版について
 
 ### 動作環境
-- macOS 13.0 (Ventura) 以降の Intel Mac
+- macOS 13.0 (Ventura) 以降の Intel Mac。Sequoiaも対応
 - Apple Silicon Mac では [公式版](https://github.com/dominion525/cmd-eikana/releases) を使ってください
 
 ### 公式版との違い
